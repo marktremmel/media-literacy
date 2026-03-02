@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Digital Matrix | Media Literacy</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Merriweather:ital,wght@0,300;0,700;1,300&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="site-title">The Matrix</div>
+            <div style="display:flex; gap: 1rem; align-items:center;">
+                <button class="theme-toggle" id="theme-toggle">Dark Mode</button>
+                <div id="profile-widget">
+                    <!-- JS renders profile here -->
+                </div>
+            </div>
+        </header>
+
+        <section class="hero">
+            <h1>Surviving the Information Age</h1>
+            <p>A 45-minute interactive masterclass in critical thinking, algorithm awareness, and digital self-defense.
+            </p>
+        </section>
+
+        <section id="intro-theory"
+            style="max-width: 700px; margin: 0 auto 4rem auto; font-size: 1.1rem; line-height: 1.8;">
+            <p><span class="serif"
+                    style="font-size: 2rem; float: left; margin: 10px 10px 0 0; line-height: 0.8;">L</span>et's be
+                honest: trying to figure out what's true online today can feel like trying to drink from a firehose. For
+                those of you in middle and high school, it’s no longer enough to just say, "Don't believe everything you
+                read." The bigger question you need to ask is: <strong>"Understand why you are seeing it."</strong></p>
+
+            <p>In 2026, you generally don't go out hunting for the news; the news finds you. Every swipe, scroll,
+                double-tap, and click exposes you to content that has been carefully designed to make you feel, think,
+                and act in specific ways. The internet isn't an encyclopedia; it's a massive economy, and its favorite
+                currency is your attention.</p>
+
+            <p>If an app is free—like Instagram, TikTok, or YouTube—how does it make billions of dollars? The answer is
+                that <em>you</em> are the product. News outlets and social media platforms are selling your time and
+                attention to advertisers.</p>
+
+            <div style="text-align:center; margin: 3rem 0;">
+                <img src="images/algorithm_feed.png" alt="Algorithm Feed Threads"
+                    style="max-width: 100%; border: 4px solid var(--heading-color); border-radius: 8px;">
+            </div>
+
+            <p>This doesn't mean you should be completely cynical and assume everything is fake. The goal is to develop
+                <strong>healthy skepticism</strong>. You want to move from being someone who just blindly consumes media
+                to someone who actively questions it.
+            </p>
+        </section>
+
+        <section id="user-registration"
+            style="text-align: center; background: var(--card-bg); padding: 3rem; border: 1px solid var(--heading-color);">
+            <div id="login-form">
+                <h2 style="margin-bottom: 1rem;">Begin Your Training</h2>
+                <p style="margin-bottom: 2rem;">Enter your name to track your progress and earn your certificate.</p>
+                <input type="text" id="name-input" placeholder="Enter your full name..."
+                    style="padding: 12px; width: 80%; max-width: 300px; font-size: 1.1rem; border: 1px solid var(--border-color); margin-bottom: 1rem;">
+                <br>
+                <button class="btn" onclick="startCourse()">Start Module 0</button>
+            </div>
+            <div id="resume-form" style="display:none;">
+                <h2 style="margin-bottom: 1rem;">Welcome Back, <span id="welcome-name"></span>!</h2>
+                <button class="btn" onclick="window.location.href='module-0-foundations.html'">Resume Course</button>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Media Literacy Education.</p>
+        </footer>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        // Local logic for index.html registration
+        document.addEventListener('DOMContentLoaded', () => {
+            const data = getUserData();
+            if (data && data.name) {
+                document.getElementById('login-form').style.display = 'none';
+                document.getElementById('resume-form').style.display = 'block';
+                document.getElementById('welcome-name').textContent = data.name;
+            }
+        });
+
+        function startCourse() {
+            const name = document.getElementById('name-input').value.trim();
+            if (name.length < 2) {
+                alert("Please enter a valid name.");
+                return;
+            }
+            saveUserData(name);
+            window.location.href = 'module-0-foundations.html';
+        }
+    </script>
+</body>
+
+</html>

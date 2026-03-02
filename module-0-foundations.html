@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 0: Foundations | The Digital Matrix</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Merriweather:ital,wght@0,300;0,700;1,300&display=swap"
+        rel="stylesheet">
+    <style>
+        .module-content {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .interactive-box {
+            background: var(--card-bg);
+            border: 2px solid var(--heading-color);
+            padding: 2rem;
+            margin: 3rem 0;
+            border-radius: 8px;
+        }
+
+        /* Drag and Drop Sorting Styles */
+        .sorting-area {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            justify-content: space-between;
+        }
+
+        .bin {
+            flex: 1;
+            min-height: 200px;
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: var(--bg-color);
+        }
+
+        .bin h4 {
+            margin-bottom: 1rem;
+            color: var(--heading-color);
+        }
+
+        .bin.drag-over {
+            border-color: var(--primary-color);
+            background: rgba(41, 128, 185, 0.1);
+        }
+
+        .draggable-item {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            cursor: grab;
+            width: 90%;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #333;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .draggable-item:active {
+            cursor: grabbing;
+        }
+
+        #item-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 2rem;
+            min-height: 80px;
+        }
+
+        #item-pool .draggable-item {
+            width: auto;
+            max-width: 200px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="site-title"><a href="index.html" style="color:inherit; text-decoration:none; border:none;">The
+                    Matrix</a></div>
+            <div style="display:flex; gap: 1rem; align-items:center;">
+                <button class="theme-toggle" id="theme-toggle">Dark Mode</button>
+                <div id="profile-widget"></div>
+            </div>
+        </header>
+
+        <div class="module-content">
+            <h1 class="serif" style="font-size: 2.5rem; margin-bottom: 1rem;">Module 0: Foundations</h1>
+
+            <h2>Building the Baseline</h2>
+            <p>Before we can talk about algorithms, echo chambers, and advanced digital manipulation, we have to start
+                at the absolute baseline of critical thinking. A surprisingly high amount of online arguments and
+                manipulation happen because people forget definitions.</p>
+
+            <h3>1. What is a Fact vs. an Opinion?</h3>
+            <ul>
+                <li><strong>A Fact</strong> is something that is true for everyone. It can be proven or disproven with
+                    evidence. (e.g., <em>"The sky is blue." "Dogs have four legs."</em>)</li>
+                <li><strong>An Opinion</strong> is what someone thinks or feels. It cannot be proven true or false
+                    because it relies on personal values. (e.g., <em>"Summer is the best season." "Cats are better than
+                        dogs."</em>)</li>
+            </ul>
+            <p><strong>The Trap:</strong> Much of the modern internet is built on taking an <em>opinion</em>, delivering
+                it with a lot of anger and confidence, and packaging it to look like a <em>fact</em>. If someone says,
+                <em>"The governor's new tax plan is a total disaster!"</em> — is that a fact? No. It's an opinion about
+                a fact.</p>
+
+            <h3>2. What is a "Source"?</h3>
+            <p>A source is simply the place, person, or organization that provides information. The golden rule of the
+                internet is that information <em>does not float in a vacuum</em>. Everything you read, watch, or hear
+                was created by someone with a specific goal.</p>
+            <p>Looking at a meme and reading the text is not understanding the media. Understanding the media means
+                asking: <strong>Who is the source of this meme, and what do they gain by me sharing it?</strong></p>
+
+            <div class="interactive-box">
+                <h3 class="serif" style="border-bottom:none;">🕹️ Interactive Check: The Sorting Game</h3>
+                <p>Drag the statements below into the correct bin. Is it a provable Fact, or an unprovable Opinion?</p>
+
+                <div id="item-pool">
+                    <div class="draggable-item" draggable="true" data-type="fact" id="item1">Water boils at 100 degrees
+                        Celsius.</div>
+                    <div class="draggable-item" draggable="true" data-type="opinion" id="item2">Pizza is the best food
+                        in the world.</div>
+                    <div class="draggable-item" draggable="true" data-type="fact" id="item3">The city council voted 5-2
+                        to pass the law.</div>
+                    <div class="draggable-item" draggable="true" data-type="opinion" id="item4">The city council's new
+                        law will ruin the town.</div>
+                </div>
+
+                <div class="sorting-area">
+                    <div class="bin" id="bin-fact" data-target="fact">
+                        <h4>✅ Facts</h4>
+                    </div>
+                    <div class="bin" id="bin-opinion" data-target="opinion">
+                        <h4>💭 Opinions</h4>
+                    </div>
+                </div>
+
+                <div id="sort-feedback" class="feedback" style="margin-top:20px; text-align:center;"></div>
+            </div>
+
+            <div style="text-align: center; margin-top: 4rem;">
+                <button class="btn" id="finish-btn" disabled style="opacity:0.5;">Proceed to Module 1 &rarr;</button>
+                <p id="finish-warning" style="color:var(--incorrect-text); font-size:0.9rem; margin-top:10px;">You must
+                    sort all items correctly into the bins to proceed.</p>
+            </div>
+
+        </div>
+        <footer>
+            <p>&copy; 2026 Media Literacy Education.</p>
+        </footer>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        // Sorting Game Logic
+        const draggables = document.querySelectorAll('.draggable-item');
+        const bins = document.querySelectorAll('.bin');
+        const feedback = document.getElementById('sort-feedback');
+        let correctPlacements = 0;
+        const totalItems = draggables.length;
+
+        draggables.forEach(draggable => {
+            draggable.addEventListener('dragstart', () => {
+                draggable.classList.add('dragging');
+            });
+
+            draggable.addEventListener('dragend', () => {
+                draggable.classList.remove('dragging');
+                checkCompletion();
+            });
+        });
+
+        bins.forEach(bin => {
+            bin.addEventListener('dragover', e => {
+                e.preventDefault();
+                bin.classList.add('drag-over');
+            });
+
+            bin.addEventListener('dragleave', () => {
+                bin.classList.remove('drag-over');
+            });
+
+            bin.addEventListener('drop', e => {
+                e.preventDefault();
+                bin.classList.remove('drag-over');
+                const draggable = document.querySelector('.dragging');
+
+                // Check if target is correct
+                if (draggable.getAttribute('data-type') === bin.getAttribute('data-target')) {
+                    bin.appendChild(draggable);
+                    draggable.setAttribute('draggable', 'false');
+                    draggable.style.cursor = 'default';
+                    draggable.style.background = '#e8f5e9';
+                    draggable.style.borderColor = 'var(--correct-text)';
+                    correctPlacements++;
+
+                    feedback.className = 'feedback correct';
+                    feedback.innerHTML = "Correct!";
+                    setTimeout(() => feedback.innerHTML = "", 1000);
+                } else {
+                    feedback.className = 'feedback incorrect';
+                    feedback.innerHTML = "Incorrect! That's not where it belongs.";
+                    setTimeout(() => feedback.innerHTML = "", 2000);
+                }
+            });
+        });
+
+        function checkCompletion() {
+            if (correctPlacements === totalItems) {
+                const btn = document.getElementById('finish-btn');
+                btn.disabled = false;
+                btn.style.opacity = 1;
+                document.getElementById('finish-warning').style.display = 'none';
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = "🎉 Excellent! You have mastered the baseline.";
+
+                btn.onclick = () => {
+                    markModuleComplete('module-0');
+                    window.location.href = 'module-1-algorithms.html';
+                };
+            }
+        }
+    </script>
+</body>
+
+</html>

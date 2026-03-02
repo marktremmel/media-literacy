@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Certification | The Digital Matrix</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Merriweather:ital,wght@0,300;0,700;1,300&display=swap"
+        rel="stylesheet">
+    <!-- Required for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        .module-content {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .interactive-box {
+            background: var(--card-bg);
+            border: 2px solid var(--heading-color);
+            padding: 2rem;
+            margin: 3rem 0;
+            border-radius: 8px;
+        }
+
+        .question-block {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        /* Certificate Preview Styles hidden from normal view */
+        .cert-preview {
+            background: #fff;
+            color: #000;
+            width: 800px;
+            height: 600px;
+            margin: 0 auto;
+            padding: 40px;
+            border: 10px double #1a365d;
+            font-family: 'Merriweather', serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: absolute;
+            left: -9999px;
+            /* Hide */
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="site-title"><a href="index.html" style="color:inherit; text-decoration:none; border:none;">The
+                    Matrix</a></div>
+            <div style="display:flex; gap: 1rem; align-items:center;">
+                <button class="theme-toggle" id="theme-toggle">Dark Mode</button>
+                <div id="profile-widget"></div>
+            </div>
+        </header>
+
+        <div class="module-content">
+            <h1 class="serif" style="font-size: 2.5rem; margin-bottom: 1rem;">Final Certification</h1>
+
+            <h2>The Code of Constructive Engagement</h2>
+            <p>Before you take the final exam, one last lesson: How to exist on the internet without making it worse.
+                Having media literacy doesn't mean becoming an aggressive troll who shouts "FAKE NEWS" at everyone.</p>
+            <ul>
+                <li><strong>Don't Feed the Trolls:</strong> If someone is intentionally trying to make you angry,
+                    engaging with them only boosts their algorithmic reach. Ignoring them is the most powerful weapon.
+                </li>
+                <li><strong>Correct Without Attacking:</strong> If a family member shares a hoax, don't call them
+                    stupid. Private message them saying, "Hey, I looked into this and found a Snopes article explaining
+                    that it's out of context."</li>
+                <li><strong>Amplify Good Journalism:</strong> Ensure your likes and shares go to deep, factual reporting
+                    to combat the economy of outrage.</li>
+            </ul>
+
+            <div class="interactive-box">
+                <h3 class="serif" id="boss-title" style="border-bottom:none; text-align:center; cursor:pointer;"
+                    onclick="triggerDebug()">🏆 The Final Exam</h3>
+                <p style="text-align:center; margin-bottom:2rem;">Pass this 7-question test with 100% accuracy to unlock
+                    your certificate. You can retry as many times as you need.</p>
+                <div id="exam-quiz"></div>
+            </div>
+
+            <!-- Certificate Area (Hidden by default) -->
+            <div id="certificate-area"
+                style="text-align: center; margin-top: 3rem; display: none; padding: 2rem; background: var(--correct-bg); color: var(--heading-color); border: 2px solid var(--correct-text); border-radius: 8px;">
+                <h2 class="serif">Congratulations, <span id="display-cert-name"></span>!</h2>
+                <p>You have successfully completed the 45-minute Digital Matrix masterclass.</p>
+                <button class="btn" id="generate-cert-btn"
+                    style="margin-top: 1rem; background: var(--correct-text); color: white;">Download PDF
+                    Certificate</button>
+            </div>
+
+            <!-- Hidden Certificate Template for html2canvas -->
+            <div id="cert-template" class="cert-preview">
+                <h1 style="font-size: 3rem; margin-bottom: 0; color: #1a365d;">Certificate of Achievement</h1>
+                <h3 style="font-style: italic; font-weight: 300; margin-top: 10px;">in Advanced Media & News Literacy
+                </h3>
+                <p style="margin-top: 40px; font-size: 1.2rem;">This certifies that</p>
+                <h2 id="cert-name-display" style="font-size: 2.5rem; text-decoration: underline; margin: 20px 0;">
+                    Student Name</h2>
+                <p style="max-width: 650px; font-size: 1.1rem; line-height: 1.6;">Has successfully mastered the concepts
+                    of algorithmic awareness, the SIFT Method, logical fallacies, data manipulation, and lateral reading
+                    to become an active, responsible digital citizen.</p>
+                <div style="margin-top: 50px; border-top: 1px solid #1a365d; width: 300px; padding-top: 10px;">
+                    <strong>The Digital Matrix Program</strong><br>
+                    <span id="cert-date"></span><br>
+                    <span style="font-size:0.8rem; color:#666;">Verified Completion (45m Module)</span>
+                </div>
+            </div>
+
+        </div>
+        <footer>
+            <p>&copy; 2026 Media Literacy Education.</p>
+        </footer>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        // Final Exam Data
+        const examQuestions = [
+            {
+                q: "1. You see a headline: 'THE MAYOR IS A DISASTER AND HER UNHINGED POLICIES WILL DESTROY US.' Which tool should you use to evaluate this?",
+                options: [
+                    "Check the Y-Axis of the graph.",
+                    "The 'So What?' Test, to strip away the loaded adjectives.",
+                    "Look closely at the photo to see if it's AI generated."
+                ],
+                answer: 1
+            },
+            {
+                q: "2. What is the fundamental goal of the algorithm powering your social media 'For You' page?",
+                options: [
+                    "To show you truth.",
+                    "To challenge your confirmation bias.",
+                    "To maximize engagement and keep you on the app longer."
+                ],
+                answer: 2
+            },
+            {
+                q: "3. What does 'Lateral Reading' mean?",
+                options: [
+                    "Staying on one website and reading its 'About Us' page very carefully.",
+                    "Opening new tabs to see what outside, trusted sources (like AP or Reuters) say about a claim.",
+                    "Reading the comments section of a post before sharing it."
+                ],
+                answer: 1
+            },
+            {
+                q: "4. Someone argues with a scientist by saying, 'Why should we listen to you about the climate when you drive an ugly car?' What fallacy is this?",
+                options: [
+                    "Ad Hominem",
+                    "The Strawman",
+                    "Confirmation Bias"
+                ],
+                answer: 0
+            },
+            {
+                q: "5. Why are 'Cheapfakes' often more dangerous than advanced 'Deepfakes'?",
+                options: [
+                    "Because they require supercomputers to make.",
+                    "Because they use real footage (just slowed down or out of context), making them easier to create and harder to visually debunk.",
+                    "Because they cost more money to spread."
+                ],
+                answer: 1
+            },
+            {
+                q: "6. What is the fundamental difference between a Fact and an Opinion when evaluating news?",
+                options: [
+                    "A Fact is true for everyone and can be proven; an Opinion is what someone feels or believes.",
+                    "A Fact is published by a news site, while an Opinion is published on social media.",
+                    "An Opinion is always false, while a Fact is always true."
+                ],
+                answer: 0
+            },
+            {
+                q: "7. In the 'Clicks for Cash' economy, why do some creators intentionally write fake outrage stories?",
+                options: [
+                    "To change the government structure.",
+                    "Because algorithms prioritize high-emotion posts, generating massive clicks and ad-revenue.",
+                    "Because they want to improve public knowledge."
+                ],
+                answer: 1
+            }
+        ];
+
+        let debugClicks = 0;
+        function triggerDebug() {
+            debugClicks++;
+            if (debugClicks >= 3) {
+                // Instantly generate example/bug certificate
+                const data = getUserData() || { name: 'example / bug', progress: {} };
+                data.name = 'example / bug';
+                data.progress['certification'] = true;
+                localStorage.setItem('media-literacy-user', JSON.stringify(data));
+                unlockCertificate();
+            }
+        }
+
+        function renderExam() {
+            const container = document.getElementById('exam-quiz');
+            let html = '';
+            examQuestions.forEach((q, qIndex) => {
+                html += `<div class="question-block"><strong>${q.q}</strong><div style="margin-top:10px;">`;
+                q.options.forEach((opt, oIndex) => {
+                    html += `<div><label><input type="radio" name="q${qIndex}" value="${oIndex}"> ${opt}</label></div>`;
+                });
+                html += `</div></div>`;
+            });
+            html += `<button class="btn" style="width:100%;" onclick="submitExam()">Submit Exam</button>`;
+            html += `<div id="exam-feedback" class="feedback" style="margin-top: 1rem;"></div>`;
+            container.innerHTML = html;
+        }
+
+        function submitExam() {
+            let correctCount = 0;
+            const feedback = document.getElementById('exam-feedback');
+
+            examQuestions.forEach((q, i) => {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                // Clear previous colors
+                const labels = document.querySelectorAll(`input[name="q${i}"]`);
+                labels.forEach(l => l.parentElement.style.color = '');
+
+                if (selected && parseInt(selected.value) === q.answer) {
+                    correctCount++;
+                } else if (selected) {
+                    selected.parentElement.style.color = 'var(--incorrect-text)';
+                }
+            });
+
+            if (correctCount === examQuestions.length) {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = "✅ Perfect Score (5/5)! You have mastered the curriculum.";
+
+                // Mark complete & unlock certificate
+                markModuleComplete('certification');
+                unlockCertificate();
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = `❌ You scored ${correctCount}/${examQuestions.length}. Review the red marked answers and try again. You need a perfect score.`;
+            }
+        }
+
+        function unlockCertificate() {
+            const data = getUserData();
+            if (!data) return;
+
+            document.getElementById('display-cert-name').textContent = data.name;
+            document.getElementById('exam-quiz').style.display = 'none';
+            document.getElementById('certificate-area').style.display = 'block';
+        }
+
+        // On Load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderExam();
+
+            // Check if already passed in previous session
+            const data = getUserData();
+            if (data && data.progress['certification']) {
+                unlockCertificate();
+            }
+        });
+
+        // Generate PDF Logic
+        document.getElementById('generate-cert-btn').addEventListener('click', () => {
+            const data = getUserData();
+            if (!data) return;
+
+            const nameInput = data.name;
+            const dateStr = new Date().toLocaleDateString();
+
+            document.getElementById('cert-name-display').innerText = nameInput;
+            document.getElementById('cert-date').innerText = "Issued: " + dateStr;
+
+            const certElement = document.getElementById('cert-template');
+            certElement.style.position = 'static'; // Briefly show it to canvas
+            certElement.style.left = '0';
+
+            // Generate canvas
+            html2canvas(certElement, { scale: 2 }).then(canvas => {
+                const imgData = canvas.toDataURL('image/png');
+                const pdf = new jspdf.jsPDF({
+                    orientation: 'landscape',
+                    unit: 'px',
+                    format: [800, 600]
+                });
+
+                pdf.addImage(imgData, 'PNG', 0, 0, 800, 600);
+                pdf.save(`${nameInput.replace(/ /g, '_')}_Masterclass_Certificate.pdf`);
+
+                // Hide again
+                certElement.style.position = 'absolute';
+                certElement.style.left = '-9999px';
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 3: Anatomy & Fallacies | The Digital Matrix</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Merriweather:ital,wght@0,300;0,700;1,300&display=swap"
+        rel="stylesheet">
+    <style>
+        .module-content {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .interactive-box {
+            background: var(--card-bg);
+            border: 2px solid var(--heading-color);
+            padding: 2rem;
+            margin: 3rem 0;
+            border-radius: 8px;
+        }
+
+        /* Anatomy Diagram Styles */
+        .article-mockup {
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            padding: 20px;
+            font-family: var(--font-serif);
+            position: relative;
+        }
+
+        .anatomy-part {
+            position: relative;
+            cursor: pointer;
+            padding: 5px;
+            border: 2px dashed transparent;
+            transition: all 0.2s;
+        }
+
+        .anatomy-part:hover {
+            border-color: var(--primary-color);
+            background: rgba(41, 128, 185, 0.1);
+        }
+
+        .anatomy-part.active {
+            border: 2px solid var(--primary-color);
+            background: rgba(41, 128, 185, 0.2);
+        }
+
+        .anatomy-info {
+            background: var(--heading-color);
+            color: var(--bg-color);
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 4px;
+            display: none;
+            font-family: var(--font-sans);
+        }
+
+        /* Quiz Styles */
+        .question-block {
+            margin-bottom: 1.5rem;
+            font-family: var(--font-sans);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="site-title"><a href="index.html" style="color:inherit; text-decoration:none; border:none;">The
+                    Matrix</a></div>
+            <div style="display:flex; gap: 1rem; align-items:center;">
+                <button class="theme-toggle" id="theme-toggle">Dark Mode</button>
+                <div id="profile-widget"></div>
+            </div>
+        </header>
+
+        <div class="module-content">
+            <h1 class="serif" style="font-size: 2.5rem; margin-bottom: 1rem;">Module 3: Dissecting the News</h1>
+
+            <h2>The Anatomy of an Article</h2>
+            <p>You wouldn't buy a used car without checking under the hood. You shouldn't consume news without
+                understanding how it's built. Professional journalism follows a specific structure designed for
+                transparency. Misinformation often breaks these rules.</p>
+
+            <div class="interactive-box">
+                <h3 class="serif" style="border-bottom:none;">🔍 Interactive Diagram: Know the Parts</h3>
+                <p>Click on the highlighted sections of the article mockup below to understand what they are and why
+                    they matter for credibility.</p>
+
+                <div class="article-mockup">
+                    <div class="anatomy-part"
+                        data-info="Headline: The title. In professional news, it summarizes facts. In clickbait or fake news, it exaggerates explicitly to manipulate emotions (like 'DISASTER' or 'DESTROYED').">
+                        <strong style="font-size:1.8rem; line-height:1.2;">City Council Approves New Zoning
+                            Ordinance</strong>
+                    </div>
+
+                    <div
+                        style="margin: 10px 0; font-size: 0.9rem; color: var(--text-color); border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
+                        <span class="anatomy-part"
+                            data-info="Byline / Writer Tag: Shows exactly who wrote it. If an article doesn't have an author, or uses a fake name, it's a massive red flag. Real journalists stake their reputation on their work.">By
+                            Maria Gonzalez</span> |
+                        <span class="anatomy-part"
+                            data-info="Date & Time: Crucial for context. Is this breaking news, or a shared video from a protest five years ago stripped of its original context? Always check the date.">Published:
+                            October 14, 2026</span>
+                    </div>
+
+                    <div class="anatomy-part"
+                        style="width: 100%; height: 150px; background: #ccc; display: flex; align-items: center; justify-content: center; font-style: italic;"
+                        data-info="Illustration / Photo & Caption: Look out for 'Cheapfakes'—real photos used out of context. Does the photo actually match the event described, or is it an unrelated stock photo meant to look scary?">
+                        [Photo of City Hall]
+                    </div>
+
+                    <div class="anatomy-part" style="margin-top: 15px; font-weight: bold;"
+                        data-info="The Lead (Lede): The first paragraph. It should contain the essential facts: Who, What, When, Where, Why. If the first paragraph is just a rant telling you how to feel, it's opinion, not news.">
+                        Local politicians voted 5-2 Tuesday night to rezone the downtown commercial district, paving the
+                        way for a mixed-use residential complex.
+                    </div>
+
+                    <div class="anatomy-part" style="margin-top: 15px; font-size: 0.95rem; line-height: 1.6;"
+                        data-info="Attribution & Sources: Who is giving this information? 'According to Mayor Smith' is good. 'A source close to the investigation' is an anonymous source—use extreme caution, as they cannot be held accountable.">
+                        "This will revitalize the downtown economy," said Mayor Thomas Smith during the live-streamed
+                        debate. However, some local business owners, including Sarah Jenkins of the Downtown Coalition,
+                        argued the construction will disrupt holiday foot traffic.
+                    </div>
+
+                    <div class="anatomy-part"
+                        style="margin-top: 20px; font-size: 0.8rem; text-align: center; border-top: 1px solid var(--border-color); padding-top: 10px;"
+                        data-info="Impressum / About Us: Scroll to the bottom of the whole site. Who owns this publication? Do they have a stated political agenda? Who funds them? Transparency is key.">
+                        About the Daily Chronicle | Ethics Policy | Contact Our Newsroom
+                    </div>
+                </div>
+
+                <div id="anatomy-display" class="anatomy-info">Click a highlighted part of the article above to read its
+                    explanation.</div>
+            </div>
+
+            <h2>Media Ownership & Public Service Media</h2>
+            <p>We often talk about independent creators spreading fake news for clicks. However, we must also look at
+                the massive corporate level. Today, a handful of giant multinational corporations own the vast majority
+                of local TV stations, newspapers, and radio networks in many countries. This <strong>corporate
+                    consolidation</strong> means that the owners of the news often have financial or political interests
+                that dictate what stories are considered "important" or are ignored entirely.</p>
+            <p>To combat this, many democracies rely on <strong>Public Service Media (PSM)</strong> (like the BBC in the
+                UK or NPR/PBS in the US). PSMs are funded by the public (often through taxes), not by wealthy corporate
+                owners or advertisers. Their mandate is not to generate profit or outrage, but to inform, educate, and
+                empower the citizens.</p>
+
+            <h2>The Obligation of the Journalist</h2>
+            <p>If anyone can write a blog, what makes a true journalist? According to Bill Kovach and Tom Rosenstiel in
+                <em>The Elements of Journalism</em>, the profession relies on core obligations:</p>
+            <ul>
+                <li><strong>First obligation is to the truth:</strong> Not to their political party, and not to
+                    maximizing clicks.</li>
+                <li><strong>First loyalty is to citizens:</strong> They must serve the public, not their corporate
+                    owners or advertisers.</li>
+                <li><strong>The discipline of verification:</strong> The difference between journalism and entertainment
+                    is that journalists must rigorously fact-check before publishing.</li>
+                <li><strong>Monitor power:</strong> Journalists must act as an independent watchdog over those in power
+                    (government and corporations), giving a voice to the voiceless.</li>
+            </ul>
+            <p>In turn, Kovach says citizens have a responsibility too. If we do not demand verifiable truth, and
+                instead click on cheap, emotionally manipulative headlines, the news ecosystem breaks down.</p>
+
+            <h2>Beware the Loaded Adjective</h2>
+            <p>A primary tool for manipulation is the <strong>loaded adjective</strong>. This is a word that carries an
+                emotional charge designed to tell you how to feel about a fact, rather than just delivering the fact
+                itself.</p>
+            <ul>
+                <li><strong>Factual:</strong> "The protesters walked down Main Street."</li>
+                <li><strong>Loaded (Negative):</strong> "The <em>vicious</em> mob marched down Main Street."</li>
+                <li><strong>Loaded (Positive):</strong> "The <em>heroic</em> activists paraded down Main Street."</li>
+            </ul>
+            <p>If you see a proliferation of words like <em>unhinged, totally disastrous, miracle, skyrocketing,</em> or
+                <em>destroying</em>, you need to apply the <strong>"So What?" Test</strong>. Mentally strip away all the
+                adjectives and look at exactly what happened. Often, underneath the screaming adjectives, the actual
+                event is quite mundane.
+            </p>
+
+            <h2>Logical Fallacies</h2>
+            <p>A fallacy is a flaw in reasoning. Propagandists and hyper-partisan commentators use them constantly to
+                win arguments without actually presenting facts. Here are the big two:</p>
+            <ul>
+                <li><strong>The Strawman:</strong> Instead of attacking your actual argument, someone invents a fake,
+                    ridiculous version of your argument (a straw man) and attacks that instead. <br><em>Example: "You
+                        want more funding for schools? So you just want to tax everyone until they are entirely
+                        bankrupt!"</em></li>
+                <li><strong>Ad Hominem (To the person):</strong> Instead of addressing the topic, they attack the person
+                    making the claim. <br><em>Example: "Why should we listen to the scientist's climate report when she
+                        wears such ugly sweaters?"</em></li>
+            </ul>
+
+            <div class="interactive-box">
+                <h3 class="serif" style="border-bottom:none;">📝 Knowledge Check 2: Spot the Fallacy</h3>
+                <p>Read the scenarios below and identify the tactic being used.</p>
+                <div id="rc-quiz"></div>
+            </div>
+
+            <div style="text-align: center; margin-top: 4rem;">
+                <button class="btn" id="finish-btn" disabled style="opacity:0.5;">Finish Module 3 &rarr;</button>
+                <p id="finish-warning" style="color:var(--incorrect-text); font-size:0.9rem; margin-top:10px;">You must
+                    click through the anatomy diagram and pass the quiz to proceed.</p>
+            </div>
+
+        </div>
+        <footer>
+            <p>&copy; 2026 Media Literacy Education.</p>
+        </footer>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        // Module State
+        let rcPassed = false;
+        let anatomyViewed = 0;
+        const totalAnatomyParts = document.querySelectorAll('.anatomy-part').length;
+
+        function checkCompletion() {
+            if (rcPassed && anatomyViewed === totalAnatomyParts) {
+                const btn = document.getElementById('finish-btn');
+                btn.disabled = false;
+                btn.style.opacity = 1;
+                document.getElementById('finish-warning').style.display = 'none';
+                btn.onclick = () => {
+                    markModuleComplete('module-3');
+                    window.location.href = 'module-4-synthetic.html';
+                };
+            }
+        }
+
+        // --- Anatomy Diagram Logic ---
+        const parts = document.querySelectorAll('.anatomy-part');
+        const display = document.getElementById('anatomy-display');
+
+        parts.forEach(part => {
+            part.addEventListener('click', function () {
+                // Remove active from all
+                parts.forEach(p => p.classList.remove('active'));
+
+                // Add active to clicked
+                this.classList.add('active');
+
+                // Show info
+                display.style.display = 'block';
+                display.innerHTML = `<strong>Explanation:</strong> ${this.getAttribute('data-info')}`;
+
+                // Track completion
+                if (!this.hasAttribute('data-viewed')) {
+                    this.setAttribute('data-viewed', 'true');
+                    anatomyViewed++;
+                    checkCompletion();
+                }
+            });
+        });
+
+        // --- Fallacy Quiz ---
+        const rcQuestions = [
+            {
+                q: "1. A politician says: 'We need to upgrade the city water pipes.' Their opponent responds: 'My opponent wants to completely destroy the city budget by spending billions on unnecessary luxury renovations!' What fallacy is this?",
+                options: ["Ad Hominem", "The Strawman", "Loaded Adjectives"],
+                answer: 1
+            },
+            {
+                q: "2. An article states: 'According to a highly-placed, unnamed source close to the Governor, the new law is a terrible failure.' What is the primary red flag here?",
+                options: ["It relies on an anonymous source.", "It uses a Strawman fallacy.", "It lacks an impressive headline."],
+                answer: 0
+            },
+            {
+                q: "3. 'The mayor's ridiculous and unhinged tax proposal will cause a terrifying disaster for local families.' This sentence is an example of:",
+                options: ["Objective Journalism", "Ad Hominem", "Using Loaded Adjectives"],
+                answer: 2
+            }
+        ];
+
+        function renderRC() {
+            const container = document.getElementById('rc-quiz');
+            let html = '';
+            rcQuestions.forEach((q, qIndex) => {
+                html += `<div class="question-block"><strong>${q.q}</strong><div style="margin-top:10px;">`;
+                q.options.forEach((opt, oIndex) => {
+                    html += `<div><label><input type="radio" name="q${qIndex}" value="${oIndex}" onchange="checkRC()"> ${opt}</label></div>`;
+                });
+                html += `</div></div>`;
+            });
+            html += `<div id="rc-feedback" class="feedback"></div>`;
+            container.innerHTML = html;
+        }
+
+        function checkRC() {
+            let correctCount = 0;
+            const feedback = document.getElementById('rc-feedback');
+            rcQuestions.forEach((q, i) => {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selected && parseInt(selected.value) === q.answer) {
+                    correctCount++;
+                }
+            });
+
+            if (correctCount === rcQuestions.length) {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = "✅ Perfect! You successfully identified the manipulation tactics.";
+                rcPassed = true;
+                checkCompletion();
+            } else {
+                feedback.className = 'feedback incorrect';
+                rcPassed = false;
+                const answered = document.querySelectorAll('input[type="radio"]:checked').length;
+                if (answered === rcQuestions.length) {
+                    feedback.innerHTML = "❌ Some answers are incorrect. Please review the text and try again.";
+                }
+            }
+        }
+        renderRC();
+    </script>
+</body>
+
+</html>

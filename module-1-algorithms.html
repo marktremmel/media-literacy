@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1: The Filter Bubble | The Digital Matrix</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Merriweather:ital,wght@0,300;0,700;1,300&display=swap"
+        rel="stylesheet">
+    <style>
+        .module-content {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .interactive-box {
+            background: var(--card-bg);
+            border: 2px solid var(--heading-color);
+            padding: 2rem;
+            margin: 3rem 0;
+            border-radius: 8px;
+        }
+
+        /* Vocab Match Styles */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .vocab-term {
+            padding: 10px;
+            border: 1px dashed var(--border-color);
+            cursor: grab;
+            background: var(--bg-color);
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .vocab-def {
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .dropzone {
+            height: 100%;
+            border: 2px dashed var(--primary-color);
+            padding: 5px;
+            flex-grow: 1;
+            margin-left: 10px;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .dropzone.hover {
+            background: var(--correct-bg);
+        }
+
+        /* Shadow Search styles */
+        .search-sim {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .phone-mockup {
+            border: 4px solid var(--heading-color);
+            border-radius: 20px;
+            padding: 10px;
+            flex: 1;
+            background: var(--bg-color);
+            height: 350px;
+            overflow-y: auto;
+        }
+
+        .search-result {
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 0;
+            font-size: 0.9rem;
+        }
+
+        .search-title {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 4px;
+        }
+
+        .question-block {
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="site-title"><a href="index.html" style="color:inherit; text-decoration:none; border:none;">The
+                    Matrix</a></div>
+            <div style="display:flex; gap: 1rem; align-items:center;">
+                <button class="theme-toggle" id="theme-toggle">Dark Mode</button>
+                <div id="profile-widget"></div>
+            </div>
+        </header>
+
+        <div class="module-content">
+            <h1 class="serif" style="font-size: 2.5rem; margin-bottom: 1rem;">Module 1: The Invisible Hands</h1>
+
+            <h2>The Mechanism of the Machine</h2>
+            <p>Why do you see what you see when you open your favorite app? It isn't random. It is driven by complex
+                algorithms designed to predict human behavior.</p>
+            <p>Think of the "Rabbit Hole." If you watch a single video about a cute dog, the app doesn't just register
+                that you like dogs; it registers that dog videos keep you looking at the screen longer. So, it will show
+                you fifty more dog videos. Now, replace "dog video" with "wild conspiracy theory" or "celebrity drama."
+            </p>
+            <p>The algorithm’s only goal is <strong>engagement</strong>. It asks: <em>"How does this platform make
+                    money?"</em> The answer is always: <em>Keeping you on the app longer.</em></p>
+
+            <h2>The Economy of Outrage</h2>
+            <p>Because the algorithm wants engagement, certain types of posts travel way faster and further than others.
+                "Angry," "shocking," or "outrageous" posts get shared much more than "calm" or "nuanced" ones.
+                Misinformation often targets your highest emotions—specifically, fear and anger.</p>
+            <p>When you see a post, don't just ask if it's true; ask how it makes you <em>feel</em>. Are they using
+                "loaded" words? For example, describing a rival school's team as "vicious" rather than "competitive." If
+                a headline makes you want to immediately scream into a pillow or cheer triumphantly, you are likely
+                being manipulated to stay online.</p>
+
+            <div class="interactive-box">
+                <h3 class="serif" style="border-bottom:none;">📝 Knowledge Check 1: Reading Comprehension</h3>
+                <p>Let's make sure you grasped the core concepts so far.</p>
+                <div id="rc-quiz"></div>
+            </div>
+
+            <h2>The Filter Bubble & Confirmation Bias</h2>
+            <p>Because the algorithm guesses what you want to see based on past clicks, it tends to only show you
+                perspectives you already agree with. This creates a <strong>Filter Bubble</strong>.</p>
+            <p>As a result, your "For You Page" becomes a mirror reflecting your own preferences back at you, not a
+                clear window looking out at the entire world.</p>
+            <p>We all suffer from <strong>Confirmation Bias</strong>—our brain's natural tendency to seek out
+                information that confirms what we already think we know. In the physical world, you might occasionally
+                talk to someone who disagrees with you. But online, algorithms supercharge this bias by entirely
+                removing opposing viewpoints from your feed.</p>
+
+            <h2>Active Curation vs. Passive Consumption</h2>
+            <p>Algorithms have serious shortcomings. Because they can be easily manipulated by greed (the platform
+                wanting more ad revenue) or by bad actors intentionally using highly emotional content, you cannot trust
+                them to show you a balanced view of the world.</p>
+            <p>If you just endlessly scroll your "For You" feed, you are engaging in <strong>Passive Use</strong>. This
+                mindlessly surrenders your attention to the algorithm, which research shows can increase anxiety and
+                feelings of isolation.</p>
+            <p>To defend your mental health and your worldview, you must practice <strong>Active Curation</strong>. This
+                means taking control back from the machine. Instead of letting the algorithm spoon-feed you emotional
+                content, use the internet actively: go directly to the websites of reliable news sources, actively
+                curate a list of trusted creators instead of relying on the main feed, and engage in direct messaging
+                with friends rather than endless scrolling.</p>
+
+            <div class="interactive-box">
+                <h3 class="serif" style="border-bottom:none;">🧩 Vocabulary Match</h3>
+                <p>Drag the terms on the left to their correct definitions on the right.</p>
+                <div class="vocab-grid" id="vocab-grid">
+                    <!-- JS populated -->
+                </div>
+                <div id="vocab-feedback" style="margin-top: 1rem; font-weight:bold;"></div>
+            </div>
+
+            <div class="interactive-box">
+                <h3 class="serif" style="border-bottom:none;">🔍 Interactive Simulation: The Shadow Search</h3>
+                <p>Let's look at how the Filter Bubble actually works in practice. Below are two simulated phones. One
+                    shows the search results for the term "Climate Change Policy" on a student's personal, logged-in
+                    profile. The other shows what an anonymous, "clean" browser finds.</p>
+                <div class="search-sim">
+                    <div class="phone-mockup">
+                        <div style="background:#e74c3c; color:white; text-align:center; padding:5px; font-weight:bold;">
+                            Student Profile (Alex)</div>
+                        <p style="text-align:center; font-size:0.8rem; font-style:italic; padding: 5px;">*History:
+                            Watches conspiracy videos, follows political skeptics*</p>
+                        <div class="search-result">
+                            <div class="search-title">The Hoax of Climate Rules Exposed!</div>
+                            <div>How the new policies will destroy your town...</div>
+                        </div>
+                        <div class="search-result">
+                            <div class="search-title">Scientists Admit Data is Wrong</div>
+                            <div>A new video proves that the so-called crisis is made up...</div>
+                        </div>
+                        <div class="search-result">
+                            <div class="search-title">Don't Let Them Tax You</div>
+                            <div>Why the latest climate policy is just a money grab...</div>
+                        </div>
+                    </div>
+                    <div class="phone-mockup">
+                        <div style="background:#2ecc71; color:white; text-align:center; padding:5px; font-weight:bold;">
+                            Clean Browser (Anonymous)</div>
+                        <p style="text-align:center; font-size:0.8rem; font-style:italic; padding: 5px;">*History: None.
+                            Cookies Cleared.*</p>
+                        <div class="search-result">
+                            <div class="search-title">Analysis: The New Climate Policy</div>
+                            <div>Reuters: A breakdown of what the proposed legislation actually does...</div>
+                        </div>
+                        <div class="search-result">
+                            <div class="search-title">Climate Change: The Science Explained</div>
+                            <div>BBC News: Experts detail the current data regarding global temperatures...</div>
+                        </div>
+                        <div class="search-result">
+                            <div class="search-title">Local Impact of Proposed Tax</div>
+                            <div>AP: Both sides of the aisle weigh in on the economic effects of the policy...</div>
+                        </div>
+                    </div>
+                </div>
+                <p style="margin-top: 1rem; font-style:italic;"><strong>Reflection:</strong> Notice how Alex's history
+                    completely insulated them from the nuanced, factual reporting shown on the clean browser. The
+                    algorithm fed Alex exactly what they wanted to hear to keep them clicking.</p>
+            </div>
+
+            <div style="text-align: center; margin-top: 4rem;">
+                <button class="btn" id="finish-btn" disabled style="opacity:0.5;">Finish Module 1 &rarr;</button>
+                <p id="finish-warning" style="color:var(--incorrect-text); font-size:0.9rem; margin-top:10px;">You must
+                    complete the Reading Comprehension and Vocabulary Match to proceed.</p>
+            </div>
+
+        </div>
+        <footer>
+            <p>&copy; 2026 Media Literacy Education.</p>
+        </footer>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        // Module State
+        let rcPassed = false;
+        let vocabPassed = false;
+
+        function checkCompletion() {
+            if (rcPassed && vocabPassed) {
+                const btn = document.getElementById('finish-btn');
+                btn.disabled = false;
+                btn.style.opacity = 1;
+                document.getElementById('finish-warning').style.display = 'none';
+                btn.onclick = () => {
+                    markModuleComplete('module-1');
+                    window.location.href = 'module-2-persuasion.html';
+                };
+            }
+        }
+
+        // --- Reading Comprehension Quiz ---
+        const rcQuestions = [
+            {
+                q: "1. According to the text, what is the primary goal of social media algorithms?",
+                options: ["To educate the public with facts.", "To show you random, unbiased information.", "To maximize your engagement and time spent on the app.", "To protect you from conspiracy theories."],
+                answer: 2
+            },
+            {
+                q: "2. Why do 'angry' or 'shocking' posts travel faster online than nuanced articles?",
+                options: ["People only care about anger.", "They trigger high-arousal emotions, which algorithms prioritize for engagement.", "News companies pay more for emotional stories.", "Because nuanced articles are too long."],
+                answer: 1
+            },
+            {
+                q: "3. What is the fundamental business model for free apps like TikTok or Instagram?",
+                options: ["You are the product, and your attention is sold to advertisers.", "They rely on donations from users.", "They are public services funded by the government.", "They make money directly from the content creators."],
+                answer: 0
+            }
+        ];
+
+        let rcCurrentScore = [];
+        function renderRC() {
+            const container = document.getElementById('rc-quiz');
+            let html = '';
+            rcQuestions.forEach((q, qIndex) => {
+                html += `<div class="question-block"><strong>${q.q}</strong><div style="margin-top:10px;">`;
+                q.options.forEach((opt, oIndex) => {
+                    html += `<div><label><input type="radio" name="q${qIndex}" value="${oIndex}" onchange="checkRC()"> ${opt}</label></div>`;
+                });
+                html += `</div></div>`;
+            });
+            html += `<div id="rc-feedback" class="feedback"></div>`;
+            container.innerHTML = html;
+        }
+
+        function checkRC() {
+            let correctCount = 0;
+            const feedback = document.getElementById('rc-feedback');
+            rcQuestions.forEach((q, i) => {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selected && parseInt(selected.value) === q.answer) {
+                    correctCount++;
+                }
+            });
+
+            if (correctCount === rcQuestions.length) {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = "✅ Perfect! You understand the mechanics of the attention economy.";
+                rcPassed = true;
+                checkCompletion();
+            } else {
+                feedback.className = 'feedback incorrect';
+                rcPassed = false;
+                const answered = document.querySelectorAll('input[type="radio"]:checked').length;
+                if (answered === rcQuestions.length) {
+                    feedback.innerHTML = "❌ Some answers are incorrect. Please review the text and try again.";
+                }
+            }
+        }
+        renderRC();
+
+        // --- Vocabulary Match ---
+        const vocabData = [
+            { term: "Filter Bubble", id: "t1", def: "An isolated digital environment where you only see information that confirms your existing beliefs." },
+            { term: "Confirmation Bias", id: "t2", def: "The natural human tendency to seek out and favor information that we already agree with." },
+            { term: "Engagement", id: "t3", def: "The metric (likes, shares, time spent) that algorithms use to determine what to show you next." }
+        ];
+
+        function renderVocab() {
+            const container = document.getElementById('vocab-grid');
+            let termsHtml = '<div style="display:flex; flex-direction:column; gap:10px;">';
+            // Shuffle terms
+            const shuffledTerms = [...vocabData].sort(() => Math.random() - 0.5);
+            shuffledTerms.forEach(item => {
+                termsHtml += `<div class="vocab-term" draggable="true" id="${item.id}" ondragstart="drag(event)">${item.term}</div>`;
+            });
+            termsHtml += '</div>';
+
+            let defsHtml = '<div style="display:flex; flex-direction:column; gap:10px;">';
+            // Keep definitions in random order
+            const shuffledDefs = [...vocabData].sort(() => Math.random() - 0.5);
+            shuffledDefs.forEach(item => {
+                defsHtml += `<div class="vocab-def">
+                    <div>${item.def}</div>
+                    <div class="dropzone" data-match="${item.id}" ondrop="drop(event)" ondragover="allowDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">Drop here</div>
+                </div>`;
+            });
+            defsHtml += '</div>';
+
+            container.innerHTML = termsHtml + defsHtml;
+        }
+
+        let matchesMade = 0;
+
+        function allowDrop(ev) { ev.preventDefault(); }
+        function dragEnter(ev) { ev.preventDefault(); ev.target.classList.add('hover'); }
+        function dragLeave(ev) { ev.target.classList.remove('hover'); }
+        function drag(ev) { ev.dataTransfer.setData("text", ev.target.id); }
+
+        function drop(ev) {
+            ev.preventDefault();
+            ev.target.classList.remove('hover');
+            var data = ev.dataTransfer.getData("text");
+            var draggedElement = document.getElementById(data);
+            var targetZone = ev.target;
+
+            // Only allow dropping if empty and match is correct
+            if (targetZone.classList.contains('dropzone') && targetZone.innerHTML === "Drop here") {
+                if (targetZone.getAttribute('data-match') === data) {
+                    targetZone.innerHTML = '';
+                    targetZone.appendChild(draggedElement);
+                    draggedElement.draggable = false;
+                    draggedElement.style.border = "none";
+                    targetZone.style.border = "2px solid var(--correct-text)";
+                    targetZone.style.background = "var(--correct-bg)";
+                    matchesMade++;
+
+                    if (matchesMade === vocabData.length) {
+                        document.getElementById('vocab-feedback').innerHTML = "✅ Excellent! You matched all the vocabulary.";
+                        document.getElementById('vocab-feedback').style.color = "var(--correct-text)";
+                        vocabPassed = true;
+                        checkCompletion();
+                    }
+                } else {
+                    // Flash red for incorrect
+                    const originalBg = targetZone.style.background;
+                    targetZone.style.background = "var(--incorrect-bg)";
+                    setTimeout(() => targetZone.style.background = originalBg, 500);
+                }
+            }
+        }
+        renderVocab();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4: Synthetic Reality | The Digital Matrix</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Merriweather:ital,wght@0,300;0,700;1,300&display=swap"
+        rel="stylesheet">
+    <style>
+        .module-content {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .interactive-box {
+            background: var(--card-bg);
+            border: 2px solid var(--heading-color);
+            padding: 2rem;
+            margin: 3rem 0;
+            border-radius: 8px;
+        }
+
+        /* Graph Styles */
+        .graph-container {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .graph {
+            flex: 1;
+            border: 1px solid var(--border-color);
+            background: #fff;
+            padding: 10px;
+            position: relative;
+            height: 250px;
+            display: flex;
+            align-items: flex-end;
+            padding-left: 40px;
+            padding-bottom: 30px;
+        }
+
+        .y-axis {
+            position: absolute;
+            left: 5px;
+            top: 10px;
+            bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .x-axis {
+            position: absolute;
+            left: 40px;
+            right: 10px;
+            bottom: 5px;
+            display: flex;
+            justify-content: space-around;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        /* Data lines using borders */
+        .line-dramatic {
+            width: 100%;
+            height: 90%;
+            background: linear-gradient(to top right, transparent 49%, var(--incorrect-text) 50%, var(--incorrect-text) 52%, transparent 53%);
+        }
+
+        .line-flat {
+            width: 100%;
+            height: 5px;
+            background: var(--primary-color);
+            margin-bottom: 120px;
+            transform: rotate(-2deg);
+            transform-origin: left;
+        }
+
+        .question-block {
+            margin-bottom: 1.5rem;
+            font-family: var(--font-sans);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="site-title"><a href="index.html" style="color:inherit; text-decoration:none; border:none;">The
+                    Matrix</a></div>
+            <div style="display:flex; gap: 1rem; align-items:center;">
+                <button class="theme-toggle" id="theme-toggle">Dark Mode</button>
+                <div id="profile-widget"></div>
+            </div>
+        </header>
+
+        <div class="module-content">
+            <h1 class="serif" style="font-size: 2.5rem; margin-bottom: 1rem;">Module 4: Seeing is No Longer Believing
+            </h1>
+
+            <h2>Cheapfakes vs. Deepfakes</h2>
+            <p>For most of human history, photographic evidence was the gold standard of proof. Today, visual evidence
+                can be manufactured by a teenager in five minutes using generative AI.</p>
+            <p>A <strong>Deepfake</strong> uses artificial intelligence to seamlessly swap faces or clone voices. But
+                you don't even need advanced AI to spread misinformation. A <strong>Cheapfake</strong> is far more
+                common: taking a real video or photo and simply stripping away the context or slowing it down.</p>
+            <p>If you take a video of a politician slurring their speech because they are tired, and you slow the video
+                down by 15%, they suddenly appear drunk or medically unwell. It requires zero AI, just basic video
+                editing, but it can sway an election.</p>
+
+            <div
+                style="background: var(--incorrect-bg); border-left: 4px solid var(--incorrect-text); padding: 1rem; margin: 2rem 0;">
+                <strong style="color: var(--incorrect-text); font-family: var(--font-serif);">The Golden Rule of
+                    Synthetic Media:</strong> <br>
+                Do not try to play detective by looking for "weird fingers" or "blurry pixels" in an AI image. AI
+                generation gets better every single day. The glitched pixels will disappear. Instead of looking at the
+                image itself, look <em>outside</em> the image. Has this image been reported by the AP? Has the BBC
+                confirmed this video is real? <strong>Corroboration is your only defense against synthetic
+                    reality.</strong>
+            </div>
+
+            <h2>Data Manipulation: The Y-Axis Trick</h2>
+            <p>Numbers don't lie, but the people who draw the graphs certainly can. One of the most common ways to
+                manipulate statistics in the news is by cutting off the Y-Axis.</p>
+            <p>If a town's crime rate goes from 98% safety one year to 97% safety the next year, that is a 1% drop. It
+                is mathematically factual but statistically insignificant. However, look at how two different news
+                stations could graph the exact same data:</p>
+
+            <div class="interactive-box">
+                <h3 class="serif" style="border-bottom:none;">🔍 Interactive Visual: The Y-Axis Illusion</h3>
+                <p>Observe the two graphs below. They both represent the exact same 1% drop in safety from Year 1 to
+                    Year 2.</p>
+
+                <div class="graph-container">
+                    <!-- Graph 1: Manipulated -->
+                    <div>
+                        <strong style="color: var(--incorrect-text);">Clickbait News Network</strong>
+                        <p style="font-size:0.8rem; font-style:italic;">Headline: "City Safety Plummets!"</p>
+                        <div class="graph">
+                            <div class="y-axis"><span>98%</span><span>97.5%</span><span>97%</span></div>
+                            <div class="line-dramatic"></div>
+                            <div class="x-axis"><span>Year 1</span><span>Year 2</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Graph 2: Honest -->
+                    <div>
+                        <strong style="color: var(--correct-text);">Honest Reporting</strong>
+                        <p style="font-size:0.8rem; font-style:italic;">Headline: "Safety Rates Remain Stable"</p>
+                        <div class="graph">
+                            <div class="y-axis"><span>100%</span><span>50%</span><span>0%</span></div>
+                            <div class="line-flat"></div>
+                            <div class="x-axis"><span>Year 1</span><span>Year 2</span></div>
+                        </div>
+                    </div>
+                </div>
+                <p style="margin-top:1.5rem; font-size: 0.95rem;"><strong>The Trick:</strong> The Clickbait graph starts
+                    its Y-Axis at 97% instead of 0%. This makes a tiny 1% difference look like a catastrophic cliff
+                    drop. Always check the numbering on the left side of a chart before feeling panicked.</p>
+            </div>
+
+
+            <div class="interactive-box">
+                <h3 class="serif" style="border-bottom:none;">📝 Knowledge Check 3: Data & Reality</h3>
+                <p>Apply what you've learned about synthetic media and data graphs.</p>
+                <div id="rc-quiz"></div>
+            </div>
+
+            <div style="text-align: center; margin-top: 4rem;">
+                <button class="btn" id="finish-btn" disabled style="opacity:0.5;">Finish Module 4 &rarr;</button>
+                <p id="finish-warning" style="color:var(--incorrect-text); font-size:0.9rem; margin-top:10px;">You must
+                    pass the Knowledge Check to proceed.</p>
+            </div>
+
+        </div>
+        <footer>
+            <p>&copy; 2026 Media Literacy Education.</p>
+        </footer>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        // Module State
+        let rcPassed = false;
+
+        function checkCompletion() {
+            if (rcPassed) {
+                const btn = document.getElementById('finish-btn');
+                btn.disabled = false;
+                btn.style.opacity = 1;
+                document.getElementById('finish-warning').style.display = 'none';
+                btn.onclick = () => {
+                    markModuleComplete('module-4');
+                    window.location.href = 'module-5-sift.html';
+                };
+            }
+        }
+
+        // --- Data Quiz ---
+        const rcQuestions = [
+            {
+                q: "1. What is the most effective long-term strategy for determining if a viral, shocking video of a politician is a deepfake?",
+                options: [
+                    "Zoom in on the video to look for glitches around their mouth or hands.",
+                    "Check if reliable anchors like Reuters, AP, or BBC are reporting on the video as real news.",
+                    "Read the comments under the video to see if other users think it is fake.",
+                    "Look for the 'AI Generated' watermark in the corner."
+                ],
+                answer: 1
+            },
+            {
+                q: "2. How does a 'Cheapfake' differ from a 'Deepfake'?",
+                options: [
+                    "A cheapfake is an AI image that costs less money to generate.",
+                    "A cheapfake uses real media (video/audio) but alters its speed or context to mislead, requiring no AI.",
+                    "A cheapfake is a text-only lie, while a deepfake is a video lie."
+                ],
+                answer: 1
+            },
+            {
+                q: "3. If you see a bar graph showing an enormous, terrifying spike in unemployment, what is the very first part of the graph you should check?",
+                options: [
+                    "The color of the bars.",
+                    "The source listed at the bottom.",
+                    "The numbers on the Y-Axis to see if they start at 0.",
+                    "The author of the article."
+                ],
+                answer: 2
+            }
+        ];
+
+        function renderRC() {
+            const container = document.getElementById('rc-quiz');
+            let html = '';
+            rcQuestions.forEach((q, qIndex) => {
+                html += `<div class="question-block"><strong>${q.q}</strong><div style="margin-top:10px;">`;
+                q.options.forEach((opt, oIndex) => {
+                    html += `<div><label><input type="radio" name="q${qIndex}" value="${oIndex}" onchange="checkRC()"> ${opt}</label></div>`;
+                });
+                html += `</div></div>`;
+            });
+            html += `<div id="rc-feedback" class="feedback"></div>`;
+            container.innerHTML = html;
+        }
+
+        function checkRC() {
+            let correctCount = 0;
+            const feedback = document.getElementById('rc-feedback');
+            rcQuestions.forEach((q, i) => {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selected && parseInt(selected.value) === q.answer) {
+                    correctCount++;
+                }
+            });
+
+            if (correctCount === rcQuestions.length) {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = "✅ Excellent! You passed.";
+                rcPassed = true;
+                checkCompletion();
+            } else {
+                feedback.className = 'feedback incorrect';
+                rcPassed = false;
+                const answered = document.querySelectorAll('input[type="radio"]:checked').length;
+                if (answered === rcQuestions.length) {
+                    feedback.innerHTML = "❌ Some answers are incorrect. Use the text and visual examples above and try again.";
+                }
+            }
+        }
+        renderRC();
+    </script>
+</body>
+
+</html>

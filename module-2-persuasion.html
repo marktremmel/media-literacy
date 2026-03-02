@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2: Persuasion & Economics | The Digital Matrix</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Merriweather:ital,wght@0,300;0,700;1,300&display=swap"
+        rel="stylesheet">
+    <style>
+        .module-content {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .interactive-box {
+            background: var(--card-bg);
+            border: 2px solid var(--heading-color);
+            padding: 2rem;
+            margin: 3rem 0;
+            border-radius: 8px;
+        }
+
+        .question-block {
+            margin-bottom: 1.5rem;
+            font-family: var(--font-sans);
+        }
+
+        .ad-mockup {
+            border: 2px solid var(--border-color);
+            padding: 15px;
+            margin-bottom: 20px;
+            background: #fff;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .ad-mockup h4 {
+            font-family: var(--font-serif);
+            color: var(--heading-color);
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .ad-mockup p {
+            font-size: 0.9rem;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="site-title"><a href="index.html" style="color:inherit; text-decoration:none; border:none;">The
+                    Matrix</a></div>
+            <div style="display:flex; gap: 1rem; align-items:center;">
+                <button class="theme-toggle" id="theme-toggle">Dark Mode</button>
+                <div id="profile-widget"></div>
+            </div>
+        </header>
+
+        <div class="module-content">
+            <h1 class="serif" style="font-size: 2.5rem; margin-bottom: 1rem;">Module 2: Persuasion & Economics</h1>
+
+            <h2>The Psychology of Manipulation</h2>
+            <p>Every piece of media—from a 10-second TikTok to a political speech—is created by a source trying to
+                persuade you to do something (buy a product, vote a certain way, or just keep scrolling). To understand
+                *how* they persuade you, we look to three ancient Greek concepts still used by modern advertisers and
+                influencers:</p>
+
+            <ul>
+                <li><strong>Logos (Logic & Facts):</strong> Persuading by using reason, statistics, data, and facts.
+                    <br><em>Example: "This car gets 40 miles per gallon and has a 5-star safety rating."</em></li>
+                <li><strong>Pathos (Emotion):</strong> Persuading by making the audience feel something—fear, anger,
+                    joy, or pity. <br><em>Example: A commercial showing a sad, abandoned puppy to make you donate
+                        money.</em></li>
+                <li><strong>Ethos (Trust & Authority):</strong> Persuading by relying on the credibility, celebrity, or
+                    authority of the speaker. <br><em>Example: "9 out of 10 dentists recommend this toothpaste," or a
+                        famous athlete endorsing a sneaker.</em></li>
+            </ul>
+            <p><strong>The Danger:</strong> Misinformation almost entirely abandons Logos, relying heavily on extreme
+                Pathos (making you terrified or furious) and Ethos (borrowing authority from fake "experts" or
+                celebrities).</p>
+
+            <h2>The Economics: Clicks for Cash</h2>
+            <p>Why does "fake news" exist? It's easy to assume that all disinformation is political propaganda designed
+                by enemy spies. While that exists, a massive amount of fake news is simply financial. It is a business
+                model called <strong>Clicks for Cash</strong>.</p>
+            <p>Here is how the economy of outrage works:</p>
+            <ol>
+                <li><strong>The Publisher:</strong> A teenager in another country sets up a cheap website that looks
+                    like a local news station.</li>
+                <li><strong>The Bait:</strong> They write a completely fabricated, highly emotional headline (e.g.,
+                    "SHOCKING: Local Mayor Caught Stealing from Charities!"). They know anger spreads fastest on social
+                    media algorithms.</li>
+                <li><strong>The Trap:</strong> People see the headline on Facebook, get furious, and click the link.
+                </li>
+                <li><strong>The Cash:</strong> The fake website is loaded with automated advertisements. For every 1,000
+                    angry people who click the link, the teenager makes $5 from the advertisers.</li>
+            </ol>
+            <p>The creator of the article doesn't care about the mayor. They don't care about politics. They only care
+                about your click. This means <strong>fighting fake news isn't just about truth; it's about refusing to
+                    give scammers your attention and ad revenue.</strong></p>
+
+            <div class="interactive-box">
+                <h3 class="serif" style="border-bottom:none;">📝 Knowledge Check: Analyze the Persuasion</h3>
+                <p>Read the simulated advertisements below and identify which psychological technique (Logos, Ethos, or
+                    Pathos) is primarily being used.</p>
+
+                <div class="ad-mockup">
+                    <h4>Dr. Smith's Miracle Cure!</h4>
+                    <p>"As a licensed physician for 30 years, I only trust this supplement to keep my family healthy."
+                    </p>
+                </div>
+
+                <div class="ad-mockup">
+                    <h4>Protect Your Home Tonight!</h4>
+                    <p>"Burglary rates are skyrocketing. Imagine a stranger in your child's room. Buy the SecureMax
+                        Alarm System before it's too late!"</p>
+                </div>
+
+                <div class="ad-mockup">
+                    <h4>The Apex Smartphone</h4>
+                    <p>"Featuring a 48MP camera, 12-hour battery life, and the fastest processing chip on the market."
+                    </p>
+                </div>
+
+                <div id="rc-quiz"></div>
+            </div>
+
+            <div style="text-align: center; margin-top: 4rem;">
+                <button class="btn" id="finish-btn" disabled style="opacity:0.5;">Proceed to Module 3 &rarr;</button>
+                <p id="finish-warning" style="color:var(--incorrect-text); font-size:0.9rem; margin-top:10px;">You must
+                    complete the Ad Analysis quiz to proceed.</p>
+            </div>
+
+        </div>
+        <footer>
+            <p>&copy; 2026 Media Literacy Education.</p>
+        </footer>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        // Module State
+        let rcPassed = false;
+
+        function checkCompletion() {
+            if (rcPassed) {
+                const btn = document.getElementById('finish-btn');
+                btn.disabled = false;
+                btn.style.opacity = 1;
+                document.getElementById('finish-warning').style.display = 'none';
+                btn.onclick = () => {
+                    markModuleComplete('module-2');
+                    window.location.href = 'module-3-anatomy.html';
+                };
+            }
+        }
+
+        // --- Ad Quiz ---
+        const rcQuestions = [
+            {
+                q: "1. The 'Dr. Smith's Miracle Cure' ad relies on the speaker being a licensed physician for 30 years. What technique is this?",
+                options: ["Logos (Logic/Facts)", "Pathos (Emotion)", "Ethos (Trust/Authority)"],
+                answer: 2
+            },
+            {
+                q: "2. The 'SecureMax Alarm' ad asks you to imagine a dangerous stranger in your child's room to trigger fear. What technique is this?",
+                options: ["Logos (Logic/Facts)", "Pathos (Emotion)", "Ethos (Trust/Authority)"],
+                answer: 1
+            },
+            {
+                q: "3. The 'Apex Smartphone' ad lists the exact battery life and camera megapixels. What technique is this?",
+                options: ["Logos (Logic/Facts)", "Pathos (Emotion)", "Ethos (Trust/Authority)"],
+                answer: 0
+            },
+            {
+                q: "4. Why do 'Clicks for Cash' scammers usually rely on extreme Pathos (fear/outrage) rather than Logos (facts) when inventing fake news articles?",
+                options: [
+                    "Because facts cost too much to research.",
+                    "Because algorithms prioritize high-arousal emotions, ensuring the article gets shared rapidly and generates more ad clicks.",
+                    "Because no one on the internet cares about authorities."
+                ],
+                answer: 1
+            }
+        ];
+
+        function renderRC() {
+            const container = document.getElementById('rc-quiz');
+            let html = '';
+            rcQuestions.forEach((q, qIndex) => {
+                html += `<div class="question-block"><strong>${q.q}</strong><div style="margin-top:10px;">`;
+                q.options.forEach((opt, oIndex) => {
+                    html += `<div><label><input type="radio" name="q${qIndex}" value="${oIndex}" onchange="checkRC()"> ${opt}</label></div>`;
+                });
+                html += `</div></div>`;
+            });
+            html += `<div id="rc-feedback" class="feedback"></div>`;
+            container.innerHTML = html;
+        }
+
+        function checkRC() {
+            let correctCount = 0;
+            const feedback = document.getElementById('rc-feedback');
+            rcQuestions.forEach((q, i) => {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selected && parseInt(selected.value) === q.answer) {
+                    correctCount++;
+                }
+            });
+
+            if (correctCount === rcQuestions.length) {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = "✅ Spot on! You correctly identified the persuasion techniques.";
+                rcPassed = true;
+                checkCompletion();
+            } else {
+                feedback.className = 'feedback incorrect';
+                rcPassed = false;
+                const answered = document.querySelectorAll('input[type="radio"]:checked').length;
+                if (answered === rcQuestions.length) {
+                    feedback.innerHTML = "❌ Some answers are incorrect. Please review the definitions of Logos, Pathos, and Ethos above.";
+                }
+            }
+        }
+        renderRC();
+    </script>
+</body>
+
+</html>
