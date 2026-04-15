@@ -37,6 +37,10 @@
             background: var(--bg-color);
             text-align: center;
             font-weight: bold;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+            touch-action: none;
         }
 
         .vocab-def {
@@ -60,6 +64,23 @@
 
         .dropzone.hover {
             background: var(--correct-bg);
+        }
+
+        /* Touch drag clone */
+        .drag-clone {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.85;
+            background: var(--bg-color);
+            border: 2px solid var(--primary-color);
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            max-width: 180px;
+            text-align: center;
+            transform: translate(-50%, -50%);
         }
 
         /* Shadow Search styles */
@@ -93,6 +114,19 @@
 
         .question-block {
             margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .vocab-grid {
+                grid-template-columns: 1fr;
+            }
+            .search-sim {
+                flex-direction: column;
+            }
+            .phone-mockup {
+                height: auto;
+                max-height: 300px;
+            }
         }
     </style>
 </head>
@@ -336,6 +370,9 @@
             defsHtml += '</div>';
 
             container.innerHTML = termsHtml + defsHtml;
+
+            // Attach touch listeners to vocab terms
+            initVocabTouch();
         }
 
         let matchesMade = 0;
@@ -377,6 +414,102 @@
                 }
             }
         }
+
+        // --- Touch Drag & Drop for Vocab (Mobile) ---
+        let vocabTouchItem = null;
+        let vocabTouchClone = null;
+
+        function initVocabTouch() {
+            const terms = document.querySelectorAll('.vocab-term');
+            terms.forEach(term => {
+                term.addEventListener('touchstart', vocabTouchStart, { passive: false });
+                term.addEventListener('touchmove', vocabTouchMove, { passive: false });
+                term.addEventListener('touchend', vocabTouchEnd, { passive: false });
+            });
+        }
+
+        function vocabTouchStart(e) {
+            const item = e.currentTarget;
+            // Skip if already matched
+            if (!item.draggable && item.draggable !== undefined && item.getAttribute('draggable') === 'false') return;
+
+            e.preventDefault();
+            vocabTouchItem = item;
+            item.style.opacity = '0.4';
+
+            // Create floating clone
+            vocabTouchClone = document.createElement('div');
+            vocabTouchClone.className = 'drag-clone';
+            vocabTouchClone.textContent = item.textContent;
+            document.body.appendChild(vocabTouchClone);
+
+            const touch = e.touches[0];
+            vocabTouchClone.style.left = touch.clientX + 'px';
+            vocabTouchClone.style.top = touch.clientY + 'px';
+        }
+
+        function vocabTouchMove(e) {
+            if (!vocabTouchItem || !vocabTouchClone) return;
+            e.preventDefault();
+
+            const touch = e.touches[0];
+            vocabTouchClone.style.left = touch.clientX + 'px';
+            vocabTouchClone.style.top = touch.clientY + 'px';
+
+            // Highlight dropzone under finger
+            document.querySelectorAll('.dropzone').forEach(dz => dz.classList.remove('hover'));
+            const elemUnder = document.elementFromPoint(touch.clientX, touch.clientY);
+            if (elemUnder) {
+                const dz = elemUnder.closest('.dropzone');
+                if (dz) dz.classList.add('hover');
+            }
+        }
+
+        function vocabTouchEnd(e) {
+            if (!vocabTouchItem || !vocabTouchClone) return;
+            e.preventDefault();
+
+            const touch = e.changedTouches[0];
+            const elemUnder = document.elementFromPoint(touch.clientX, touch.clientY);
+
+            // Clean up
+            vocabTouchClone.remove();
+            vocabTouchClone = null;
+            vocabTouchItem.style.opacity = '1';
+            document.querySelectorAll('.dropzone').forEach(dz => dz.classList.remove('hover'));
+
+            // Check drop target
+            if (elemUnder) {
+                const targetZone = elemUnder.closest('.dropzone');
+                if (targetZone && targetZone.innerHTML === "Drop here") {
+                    const termId = vocabTouchItem.id;
+                    if (targetZone.getAttribute('data-match') === termId) {
+                        targetZone.innerHTML = '';
+                        targetZone.appendChild(vocabTouchItem);
+                        vocabTouchItem.draggable = false;
+                        vocabTouchItem.setAttribute('draggable', 'false');
+                        vocabTouchItem.style.border = "none";
+                        targetZone.style.border = "2px solid var(--correct-text)";
+                        targetZone.style.background = "var(--correct-bg)";
+                        matchesMade++;
+
+                        if (matchesMade === vocabData.length) {
+                            document.getElementById('vocab-feedback').innerHTML = "✅ Excellent! You matched all the vocabulary.";
+                            document.getElementById('vocab-feedback').style.color = "var(--correct-text)";
+                            vocabPassed = true;
+                            checkCompletion();
+                        }
+                    } else {
+                        const originalBg = targetZone.style.background;
+                        targetZone.style.background = "var(--incorrect-bg)";
+                        setTimeout(() => targetZone.style.background = originalBg, 500);
+                    }
+                }
+            }
+
+            vocabTouchItem = null;
+        }
+
         renderVocab();
     </script>
 </body>

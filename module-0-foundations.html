@@ -65,6 +65,10 @@
             font-size: 0.9rem;
             color: #333;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+            touch-action: none;
         }
 
         .draggable-item:active {
@@ -83,6 +87,33 @@
         #item-pool .draggable-item {
             width: auto;
             max-width: 200px;
+        }
+
+        /* Touch drag clone */
+        .drag-clone {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.85;
+            background: #fff;
+            border: 2px solid var(--primary-color);
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: #333;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            max-width: 200px;
+            text-align: center;
+            transform: translate(-50%, -50%);
+        }
+
+        @media (max-width: 768px) {
+            .sorting-area {
+                flex-direction: column;
+            }
+            .bin {
+                min-height: 120px;
+            }
         }
     </style>
 </head>
@@ -174,6 +205,7 @@
         let correctPlacements = 0;
         const totalItems = draggables.length;
 
+        // --- Desktop Drag & Drop ---
         draggables.forEach(draggable => {
             draggable.addEventListener('dragstart', () => {
                 draggable.classList.add('dragging');
@@ -218,6 +250,96 @@
                     setTimeout(() => feedback.innerHTML = "", 2000);
                 }
             });
+        });
+
+        // --- Touch Drag & Drop (Mobile) ---
+        let touchDragItem = null;
+        let touchClone = null;
+
+        function handleTouchStart(e) {
+            const item = e.currentTarget;
+            // Skip if already placed correctly
+            if (item.getAttribute('draggable') === 'false') return;
+
+            e.preventDefault();
+            touchDragItem = item;
+            item.classList.add('dragging');
+            item.style.opacity = '0.4';
+
+            // Create floating clone
+            touchClone = document.createElement('div');
+            touchClone.className = 'drag-clone';
+            touchClone.textContent = item.textContent;
+            document.body.appendChild(touchClone);
+
+            const touch = e.touches[0];
+            touchClone.style.left = touch.clientX + 'px';
+            touchClone.style.top = touch.clientY + 'px';
+        }
+
+        function handleTouchMove(e) {
+            if (!touchDragItem || !touchClone) return;
+            e.preventDefault();
+
+            const touch = e.touches[0];
+            touchClone.style.left = touch.clientX + 'px';
+            touchClone.style.top = touch.clientY + 'px';
+
+            // Highlight bin under finger
+            bins.forEach(b => b.classList.remove('drag-over'));
+            const elemUnder = document.elementFromPoint(touch.clientX, touch.clientY);
+            if (elemUnder) {
+                const bin = elemUnder.closest('.bin');
+                if (bin) bin.classList.add('drag-over');
+            }
+        }
+
+        function handleTouchEnd(e) {
+            if (!touchDragItem || !touchClone) return;
+            e.preventDefault();
+
+            const touch = e.changedTouches[0];
+            const elemUnder = document.elementFromPoint(touch.clientX, touch.clientY);
+
+            // Clean up clone & styles
+            touchClone.remove();
+            touchClone = null;
+            touchDragItem.style.opacity = '1';
+            touchDragItem.classList.remove('dragging');
+            bins.forEach(b => b.classList.remove('drag-over'));
+
+            // Check drop target
+            if (elemUnder) {
+                const bin = elemUnder.closest('.bin');
+                if (bin) {
+                    if (touchDragItem.getAttribute('data-type') === bin.getAttribute('data-target')) {
+                        bin.appendChild(touchDragItem);
+                        touchDragItem.setAttribute('draggable', 'false');
+                        touchDragItem.style.cursor = 'default';
+                        touchDragItem.style.background = '#e8f5e9';
+                        touchDragItem.style.borderColor = 'var(--correct-text)';
+                        correctPlacements++;
+
+                        feedback.className = 'feedback correct';
+                        feedback.innerHTML = "Correct!";
+                        setTimeout(() => feedback.innerHTML = "", 1000);
+                    } else {
+                        feedback.className = 'feedback incorrect';
+                        feedback.innerHTML = "Incorrect! That's not where it belongs.";
+                        setTimeout(() => feedback.innerHTML = "", 2000);
+                    }
+                }
+            }
+
+            touchDragItem = null;
+            checkCompletion();
+        }
+
+        // Attach touch listeners
+        draggables.forEach(item => {
+            item.addEventListener('touchstart', handleTouchStart, { passive: false });
+            item.addEventListener('touchmove', handleTouchMove, { passive: false });
+            item.addEventListener('touchend', handleTouchEnd, { passive: false });
         });
 
         function checkCompletion() {

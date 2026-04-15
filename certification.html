@@ -111,10 +111,23 @@
                 <p style="max-width: 650px; font-size: 1.1rem; line-height: 1.6;">Has successfully mastered the concepts
                     of algorithmic awareness, the SIFT Method, logical fallacies, data manipulation, and lateral reading
                     to become an active, responsible digital citizen.</p>
-                <div style="margin-top: 50px; border-top: 1px solid #1a365d; width: 300px; padding-top: 10px;">
+                
+                <div style="margin-top: 20px; font-size: 0.9rem; text-align: left; background: #f9f9f9; padding: 15px; border-radius: 4px; border: 1px dashed #ccc;">
+                    <strong>Modules Completed:</strong>
+                    <ul style="list-style-type: none; padding-left: 0; margin-top: 5px; font-size: 0.85rem; color: #444;">
+                        <li>✅ Module 0: Foundations</li>
+                        <li>✅ Module 1: The Filter Bubble</li>
+                        <li>✅ Module 2: Persuasion & Economics</li>
+                        <li>✅ Module 3: Anatomy & Fallacies</li>
+                        <li>✅ Module 4: Synthetic Reality</li>
+                        <li>✅ Module 5: The SIFT Method</li>
+                    </ul>
+                </div>
+
+                <div style="margin-top: 30px; border-top: 1px solid #1a365d; width: 300px; padding-top: 10px;">
                     <strong>The Digital Matrix Program</strong><br>
                     <span id="cert-date"></span><br>
-                    <span style="font-size:0.8rem; color:#666;">Verified Completion (45m Module)</span>
+                    <span style="font-size:0.8rem; color:#666;">Verified Completion</span>
                 </div>
             </div>
 
@@ -262,12 +275,43 @@
 
         // On Load
         document.addEventListener('DOMContentLoaded', () => {
-            renderExam();
-
-            // Check if already passed in previous session
             const data = getUserData();
-            if (data && data.progress['certification']) {
-                unlockCertificate();
+            
+            if (data && data.progress) {
+                const requiredModules = ['module-0', 'module-1', 'module-2', 'module-3', 'module-4', 'module-5'];
+                
+                const incomplete = requiredModules.filter(m => !data.progress[m]);
+
+                if (incomplete.length > 0) {
+                    const readableNames = incomplete.map(id => {
+                        const dict = {
+                            'module-0': '0. Foundations',
+                            'module-1': '1. Algorithms & Health',
+                            'module-2': '2. Persuasion',
+                            'module-3': '3. Anatomy',
+                            'module-4': '4. Synthetic Reality',
+                            'module-5': '5. The SIFT Method'
+                        };
+                        return dict[id];
+                    });
+                    
+                    document.getElementById('exam-quiz').innerHTML = `
+                        <div class="feedback incorrect" style="display:block; text-align:center;">
+                            <strong>Wait!</strong> You must complete all previous modules before taking the final exam.
+                            <br><br>Incomplete modules:<br>${readableNames.join('<br>')}
+                        </div>`;
+                } else {
+                    renderExam();
+                    // Check if already passed in previous session
+                    if (data.progress['certification']) {
+                        unlockCertificate();
+                    }
+                }
+            } else {
+                document.getElementById('exam-quiz').innerHTML = `
+                    <div class="feedback incorrect" style="display:block;">
+                        Please sign in and complete all modules to take the exam.
+                    </div>`;
             }
         });
 
